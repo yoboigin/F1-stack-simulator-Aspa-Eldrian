@@ -1,0 +1,66 @@
+body {
+    background: #f2f2f2;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+}
+
+nav a { color: #24548a; }
+h1 { font-size: 28px; }
+h2 { font-size: 20px; }
+
+.simulator {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid #aaa;
+    background: white;
+}
+
+.simulator section {
+    flex: 1;
+    min-width: 220px;
+    padding: 18px;
+}
+
+.operations { background: #e7e7e7; }
+.stack-area { background: #fff; }
+.popped-area { background: #eee; }
+
+.stack-item {
+    background: #dbe7f3;
+    border: 1px solid #829bb5;
+    margin: 10px auto;
+    padding: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.stack-item small { display: block; font-weight: bold; }
+.removed { background: #e2e2e2; border-color: #999; }
+.peek { background: #ffdf70; border-color: #967000; }
+
+.notice {
+    padding: 10px;
+    background: #e2efdf;
+    border: 1px solid #9bb293;
+}
+
+.notice.error { background: #ffe8d7; border-color: #c5a180; }
+label { display: block; margin-top: 8px; }
+input { box-sizing: border-box; width: 100%; padding: 8px; }
+button { cursor: pointer; }
+.btn { border-radius: 3px; }
+.btn-success { background: #376b42; border-color: #376b42; }
+.btn-danger { background: #94433f; border-color: #94433f; }
+.btn-warning { background: #e5c66a; border-color: #bda24f; }
+.btn-light { background: #f5f5f5; border-color: #aaa; }
+
+button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid #24548a;
+    outline-offset: 3px;
+}

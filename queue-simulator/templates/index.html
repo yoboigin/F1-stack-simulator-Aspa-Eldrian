@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Queue Simulator</h1>
+<p>First In, First Out (FIFO). Add at the rear; remove from the front.</p>
+<p>Queue size: <strong>{{ size }}</strong></p>
+<div class="row simulator">
+  <section class="col-md-4 operations">
+    <h2>Operations</h2>
+    <form action="{{ url_for('operate') }}" method="post">
+      <label for="st_data">Enter a value (max. 24 characters)</label>
+      <input id="st_data" name="value" maxlength="24" class="form-control mb-2" autocomplete="off" autofocus>
+      <div class="d-grid gap-2">
+        <button type="submit" name="action" value="enqueue" class="btn btn-success">Enqueue</button>
+        <button type="submit" name="action" value="dequeue" class="btn btn-danger">Dequeue</button>
+        <button type="submit" name="action" value="peek" class="btn btn-warning">Peek</button>
+        <button type="submit" name="action" value="clear" class="btn btn-light">Clear</button>
+      </div>
+    </form>
+  </section>
+  <section id="queue" class="col-md-4 stack-area">
+    <h2>Queue data</h2>
+    <p>Front to Rear (top to bottom)</p>
+    {% for item in items %}
+    <div class="item stack-item{% if loop.first and highlight %} peek{% endif %}">
+      <span>{{ item }}</span>
+      {% if loop.first %}<small>Front</small>{% endif %}
+      {% if loop.last %}<small>Rear</small>{% endif %}
+    </div>
+    {% else %}<p>Queue is empty.</p>{% endfor %}
+  </section>
+  <section id="removed" class="col-md-4 popped-area">
+    <h2>Removed items</h2>
+    <p>In removal order</p>
+    {% for item in removed %}<div class="stack-item removed">{{ item }}</div>
+    {% else %}<p>No removed items.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}
